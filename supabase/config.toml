@@ -1,0 +1,4 @@
+project_id = "oflwwvaszyesuhtivwbz"
+
+[functions.train-model]
+verify_jwt = false

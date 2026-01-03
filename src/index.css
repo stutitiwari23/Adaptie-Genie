@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Font scaling: default scale 1 */
+    --font-scale: 1;
+
+    /* Shared layout variables */
+    --layout-max-width: 1200px;
+    --layout-padding-x: 1rem; /* container horizontal padding */
+    --layout-padding-y: 2rem; /* container vertical padding */
+    --header-height: 72px;    /* consistent header height */
+    --nav-height: 48px;       /* consistent tabs/nav height */
+    --content-min-h: calc(100vh - var(--header-height) - var(--nav-height));
+
+    --section-gap: 1.5rem;    /* consistent vertical spacing between sections */
+  }
+
+  html {
+    font-size: calc(16px * var(--font-scale));
+  }
+
+  /* High contrast theme overrides using WCAG-friendly palette */
+  :root.high-contrast {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 200 100% 50%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 100%;
+
+    --accent: 50 100% 50%;
+    --accent-foreground: 0 0% 0%;
+
+    --success: 142 100% 40%;
+    --success-foreground: 0 0% 0%;
+
+    --warning: 38 100% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 0%;
+
+    --border: 0 0% 40%;
+    --input: 0 0% 40%;
+    --ring: 200 100% 50%;
+  }
+
+  /* Color blindness filters (approximate visual adjustments) */
+  html.protanopia {
+    filter: saturate(0.9) hue-rotate(-20deg);
+  }
+  html.deuteranopia {
+    filter: saturate(0.9) hue-rotate(20deg);
+  }
+  html.tritanopia {
+    filter: saturate(0.9) hue-rotate(160deg);
+  }
+
+  /* Disable animations globally */
+  html.disable-animations *,
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    --primary: 200 95% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 195 65% 92%;
+    --secondary-foreground: 215 25% 15%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 26 90% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 200 95% 42%;
+
+    --radius: 0.75rem;
+
+    --chart-1: 200 95% 42%;
+    --chart-2: 142 76% 36%;
+    --chart-3: 26 90% 60%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 280 65% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(200, 95%, 42%), hsl(180, 95%, 45%));
+    --gradient-success: linear-gradient(135deg, hsl(142, 76%, 36%), hsl(120, 76%, 40%));
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-soft: 0 2px 8px hsla(215, 25%, 15%, 0.08);
+    --shadow-medium: 0 4px 16px hsla(215, 25%, 15%, 0.12);
+  }
+
+  .dark {
+    --background: 215 28% 12%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 28% 15%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 28% 15%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 200 95% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 28% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 28% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 26 90% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 142 76% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 28% 25%;
+    --input: 215 28% 25%;
+    --ring: 200 95% 50%;
+
+    --chart-1: 200 95% 50%;
+    --chart-2: 142 76% 40%;
+    --chart-3: 26 90% 55%;
+    --chart-4: 38 92% 55%;
+    --chart-5: 280 65% 65%;
+
+    --shadow-soft: 0 2px 8px hsla(0, 0%, 0%, 0.3);
+    --shadow-medium: 0 4px 16px hsla(0, 0%, 0%, 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Reusable container with fixed max-width, padding, and centering */
+  .app-container {
+    max-width: var(--layout-max-width);
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--layout-padding-x);
+    padding-block: var(--layout-padding-y);
+  }
+
+  /* Consistent header height and alignment */
+  .app-header {
+    min-height: var(--header-height);
+    display: flex;
+    align-items: center;
+  }
+
+  /* Consistent tabs/nav height */
+  .app-tabslist {
+    min-height: var(--nav-height);
+    display: grid;
+    align-items: center;
+  }
+
+  /* Prevent content area from compressing; consistent min-height */
+  .app-content {
+    min-height: var(--content-min-h);
+    width: 100%;
+  }
+
+  /* Consistent section spacing regardless of component internals */
+  .app-section-gap > * + * {
+    margin-top: var(--section-gap);
+  }
+}
