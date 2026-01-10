@@ -19,8 +19,7 @@ Adapti-Genie is an adaptive learning platform that personalizes learning content
 
 ## Author
 
-Stuti Tiwari — @stutitiwari23 on GitHub
-Renu Kumari Prajapati - @renu123 on Github
+Stuti Tiwari — stutitiwari23 on GitHub & Renu Kumari Prajapati - renu123 on Github
 
 ---
 
